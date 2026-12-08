@@ -910,16 +910,22 @@ async function initMessagesPage(currentUser) {
   const chatName = document.getElementById("chatName");
   const params = new URLSearchParams(window.location.search);
   let activePeerId = params.get("userId") || null;
+  let hasExplicitPeer = Boolean(activePeerId);
+  let threadRequestId = 0;
+  let suggestedUsers = [];
 
-  async function loadConversations() {
+  async function loadConversations(includeSuggestions = false, isBackgroundRefresh = false) {
     try {
       const [convRes, suggRes] = await Promise.all([
-        apiFetch("/messages/conversations"),
-        apiFetch("/users/search?limit=8"),
+        apiFetch("/messages/conversations", { cache: "no-store" }),
+        includeSuggestions
+          ? apiFetch("/users/search?limit=8")
+          : Promise.resolve({ users: suggestedUsers }),
       ]);
       const convs = convRes.conversations || [];
+      if (includeSuggestions) suggestedUsers = suggRes.users || [];
       const existingIds = new Set(convs.map((c) => c.user.id));
-      const extraUsers = (suggRes.users || []).filter(
+      const extraUsers = suggestedUsers.filter(
         (u) => u.id !== currentUser.id && !existingIds.has(u.id)
       );
 
@@ -934,15 +940,29 @@ async function initMessagesPage(currentUser) {
         })),
       ];
 
-      if (!activePeerId && items.length) {
+      if (
+        items.length &&
+        (!activePeerId ||
+          (!hasExplicitPeer && convs.length && !existingIds.has(activePeerId)))
+      ) {
         activePeerId = items[0].user.id;
       }
 
       if (convList) {
-        convList.innerHTML = items.length
-          ? items
-              .map(
-                (item) => `
+        const itemsKey = JSON.stringify(
+          items.map((item) => [
+            item.user.id,
+            item.user.username,
+            item.subtitle,
+            item.user.id === activePeerId,
+          ])
+        );
+        if (convList.dataset.itemsKey !== itemsKey) {
+          convList.dataset.itemsKey = itemsKey;
+          convList.innerHTML = items.length
+            ? items
+                .map(
+                  (item) => `
               <button type="button" class="conversation ${
                 item.user.id === activePeerId ? "active" : ""
               }" data-peer-id="${escapeHTML(item.user.id)}">
@@ -954,50 +974,97 @@ async function initMessagesPage(currentUser) {
                   <p>${escapeHTML(item.subtitle)}</p>
                 </div>
               </button>`
-              )
-              .join("")
-          : `<p class="tiny-note" style="padding:16px">No users available to message yet.</p>`;
+                )
+                .join("")
+            : `<p class="tiny-note" style="padding:16px">No users available to message yet.</p>`;
 
-        convList.querySelectorAll("[data-peer-id]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activePeerId = btn.dataset.peerId;
-            convList
-              .querySelectorAll(".conversation")
-              .forEach((b) => b.classList.toggle("active", b === btn));
-            loadThread(activePeerId);
+          convList.querySelectorAll("[data-peer-id]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              activePeerId = btn.dataset.peerId;
+              hasExplicitPeer = true;
+              convList
+                .querySelectorAll(".conversation")
+                .forEach((b) => b.classList.toggle("active", b === btn));
+              loadThread(activePeerId);
+            });
           });
-        });
+        }
       }
 
       if (activePeerId) {
-        loadThread(activePeerId);
+        loadThread(activePeerId, isBackgroundRefresh);
       }
     } catch (err) {
-      chatMessages.innerHTML = `<p class="muted">${escapeHTML(err.message)}</p>`;
+      if (isBackgroundRefresh) {
+        console.error("Could not refresh conversations.", err);
+      } else {
+        chatMessages.innerHTML = `<p class="muted">${escapeHTML(err.message)}</p>`;
+      }
     }
   }
 
-  async function loadThread(peerId) {
+  function renderMessage(message, peerId) {
+    return `
+      <div class="message-entry ${message.isMine ? "mine" : ""}" data-message-id="${escapeHTML(message.id)}">
+        <div class="bubble ${message.isMine ? "mine" : ""}">${escapeHTML(message.content)}</div>
+        <details class="message-options">
+          <summary aria-label="Message options">⋯</summary>
+          <div class="message-options-menu">
+            <button type="button" data-message-delete data-peer-id="${escapeHTML(peerId)}" data-message-id="${escapeHTML(message.id)}" data-delete-for="me">Delete for me</button>
+            ${
+              message.isMine
+                ? `<button type="button" data-message-delete data-peer-id="${escapeHTML(peerId)}" data-message-id="${escapeHTML(message.id)}" data-delete-for="everyone">Delete for everyone</button>`
+                : ""
+            }
+          </div>
+        </details>
+      </div>`;
+  }
+
+  async function loadThread(peerId, isBackgroundRefresh = false) {
+    const requestId = ++threadRequestId;
     try {
-      const res = await apiFetch(`/messages/${peerId}`);
+      const res = await apiFetch(`/messages/${peerId}`, { cache: "no-store" });
+      if (requestId !== threadRequestId || peerId !== activePeerId) return;
       if (chatAvatar) chatAvatar.src = avatarFallbackUrl(res.peer);
       if (chatName) chatName.textContent = res.peer.username;
       const msgs = res.messages || [];
-      chatMessages.innerHTML = msgs.length
-        ? msgs
-            .map(
-              (m) =>
-                `<div class="bubble ${m.isMine ? "mine" : ""}">${escapeHTML(
-                  m.content
-                )}</div>`
-            )
-            .join("")
-        : `<p class="muted" style="margin:auto">Say hello to @${escapeHTML(
-            res.peer.username
-          )}!</p>`;
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+      const currentIds = Array.from(
+        chatMessages.querySelectorAll(".message-entry"),
+        (message) => message.dataset.messageId
+      );
+      const hasNewMessages =
+        currentIds.length !== msgs.length ||
+        msgs.some((message, index) => message.id !== currentIds[index]);
+
+      if (hasNewMessages) {
+        const wasAtBottom =
+          chatMessages.scrollHeight - chatMessages.scrollTop <=
+          chatMessages.clientHeight + 20;
+        chatMessages.innerHTML = msgs.length
+          ? msgs.map((message) => renderMessage(message, peerId)).join("")
+          : `<p class="muted" style="margin:auto">Say hello to @${escapeHTML(
+              res.peer.username
+            )}!</p>`;
+        if (!isBackgroundRefresh || wasAtBottom) {
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+      }
+
+      const activeConversation = Array.from(
+        convList?.querySelectorAll("[data-peer-id]") || []
+      )
+        .find((button) => button.dataset.peerId === peerId)
+        ?.querySelector("p");
+      if (activeConversation && msgs.length) {
+        activeConversation.textContent = msgs[msgs.length - 1].content;
+      }
     } catch (err) {
-      notify(err.message || "Could not load messages.");
+      if (isBackgroundRefresh) {
+        console.error("Could not refresh messages.", err);
+      } else {
+        notify(err.message || "Could not load messages.");
+      }
     }
   }
 
@@ -1012,18 +1079,112 @@ async function initMessagesPage(currentUser) {
       });
       const empty = chatMessages.querySelector("p.muted");
       if (empty) empty.remove();
-      const div = document.createElement("div");
-      div.className = "bubble mine";
-      div.textContent = res.message.content;
-      chatMessages.appendChild(div);
+      chatMessages.insertAdjacentHTML(
+        "beforeend",
+        renderMessage({ ...res.message, isMine: true }, activePeerId)
+      );
       chatInput.value = "";
       chatMessages.scrollTop = chatMessages.scrollHeight;
+      loadConversations(false, true);
     } catch (err) {
       notify(err.message || "Could not send message.");
     }
   });
 
-  loadConversations();
+  let longPressTimer = null;
+  let longPressStart = null;
+  let ignoreContextMenuUntil = 0;
+
+  function cancelMessageLongPress() {
+    if (longPressTimer !== null) {
+      window.clearTimeout(longPressTimer);
+      longPressTimer = null;
+    }
+    longPressStart = null;
+  }
+
+  chatMessages.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch" || event.target.closest(".message-options")) {
+      return;
+    }
+
+    const entry = event.target.closest(".message-entry");
+    if (!entry) return;
+
+    longPressStart = { x: event.clientX, y: event.clientY };
+    longPressTimer = window.setTimeout(() => {
+      const options = entry.querySelector(".message-options");
+      if (options) {
+        chatMessages
+          .querySelectorAll(".message-options[open]")
+          .forEach((openOptions) => {
+            openOptions.open = false;
+          });
+        options.open = true;
+        ignoreContextMenuUntil = Date.now() + 1000;
+      }
+      longPressTimer = null;
+      longPressStart = null;
+    }, 500);
+  });
+
+  chatMessages.addEventListener("pointermove", (event) => {
+    if (!longPressStart) return;
+    if (
+      Math.abs(event.clientX - longPressStart.x) > 10 ||
+      Math.abs(event.clientY - longPressStart.y) > 10
+    ) {
+      cancelMessageLongPress();
+    }
+  });
+  window.addEventListener("pointerup", cancelMessageLongPress);
+  window.addEventListener("pointercancel", cancelMessageLongPress);
+  chatMessages.addEventListener("contextmenu", (event) => {
+    if (
+      window.matchMedia("(max-width: 700px)").matches &&
+      event.target.closest(".message-entry") &&
+      (longPressTimer !== null || Date.now() < ignoreContextMenuUntil)
+    ) {
+      event.preventDefault();
+    }
+  });
+
+  chatMessages.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-message-delete]");
+    if (!button) return;
+
+    const { peerId, messageId, deleteFor } = button.dataset;
+    if (
+      deleteFor === "everyone" &&
+      !window.confirm("Delete this message for everyone?")
+    ) {
+      return;
+    }
+
+    button.disabled = true;
+    try {
+      await apiFetch(`/messages/${peerId}/${messageId}`, {
+        method: "DELETE",
+        body: JSON.stringify({ deleteFor }),
+      });
+      await loadConversations(false, true);
+      notify(
+        deleteFor === "everyone"
+          ? "Message deleted for everyone."
+          : "Message deleted for you."
+      );
+    } catch (err) {
+      button.disabled = false;
+      notify(err.message || "Could not delete message.");
+    }
+  });
+
+  loadConversations(true);
+  window.setInterval(() => {
+    if (document.visibilityState === "visible") {
+      loadConversations(false, true);
+    }
+  }, 5000);
 }
 
 async function initPostDetailPage(container) {

@@ -11,7 +11,11 @@ const listConversations = async (req, res, next) => {
   try {
     const messages = await prisma.directMessage.findMany({
       where: {
-        OR: [{ senderId: req.user.id }, { recipientId: req.user.id }],
+        deletedForEveryone: false,
+        OR: [
+          { senderId: req.user.id, deletedForSender: false },
+          { recipientId: req.user.id, deletedForRecipient: false },
+        ],
       },
       orderBy: { createdAt: "desc" },
       include: {
@@ -75,20 +79,32 @@ const getThread = async (req, res, next) => {
         senderId: peerId,
         recipientId: req.user.id,
         isRead: false,
+        deletedForRecipient: false,
+        deletedForEveryone: false,
       },
       data: { isRead: true },
     });
 
     const messages = await prisma.directMessage.findMany({
       where: {
+        deletedForEveryone: false,
         OR: [
-          { senderId: req.user.id, recipientId: peerId },
-          { senderId: peerId, recipientId: req.user.id },
+          {
+            senderId: req.user.id,
+            recipientId: peerId,
+            deletedForSender: false,
+          },
+          {
+            senderId: peerId,
+            recipientId: req.user.id,
+            deletedForRecipient: false,
+          },
         ],
       },
-      orderBy: { createdAt: "asc" },
+      orderBy: { createdAt: "desc" },
       take: 100,
     });
+    messages.reverse();
 
     return res.status(200).json({
       success: true,
@@ -158,8 +174,60 @@ const sendMessage = async (req, res, next) => {
   }
 };
 
+const deleteMessage = async (req, res, next) => {
+  try {
+    const { userId: peerId, messageId } = req.params;
+    const deleteFor = req.body?.deleteFor;
+    if (!isValidUuid(peerId) || !isValidUuid(messageId)) {
+      return res.status(400).json({ success: false, message: "Invalid message ID." });
+    }
+    if (deleteFor !== "me" && deleteFor !== "everyone") {
+      return res.status(400).json({
+        success: false,
+        message: "Choose whether to delete the message for you or everyone.",
+      });
+    }
+
+    const message = await prisma.directMessage.findFirst({
+      where: {
+        id: messageId,
+        OR: [
+          { senderId: req.user.id, recipientId: peerId },
+          { senderId: peerId, recipientId: req.user.id },
+        ],
+      },
+      select: { id: true, senderId: true },
+    });
+    if (!message) {
+      return res.status(404).json({ success: false, message: "Message not found." });
+    }
+    if (deleteFor === "everyone" && message.senderId !== req.user.id) {
+      return res.status(403).json({
+        success: false,
+        message: "You can only delete your own messages for everyone.",
+      });
+    }
+
+    const data =
+      deleteFor === "everyone"
+        ? { deletedForEveryone: true, content: "" }
+        : message.senderId === req.user.id
+          ? { deletedForSender: true }
+          : { deletedForRecipient: true };
+    await prisma.directMessage.update({
+      where: { id: message.id },
+      data,
+    });
+
+    return res.status(200).json({ success: true });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   listConversations,
   getThread,
   sendMessage,
+  deleteMessage,
 };

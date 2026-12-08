@@ -213,6 +213,125 @@ async function runTests() {
     });
     const token2 = login2.body.token;
 
+    console.log("8a. Testing direct message delivery and deletion options...");
+    const sentMessage = await request(
+      server,
+      "POST",
+      `/api/messages/${user2Id}`,
+      { token: activeToken1, body: { content: `Delete for me ${runId}` } }
+    );
+    assert.equal(sentMessage.status, 201);
+    const messageId = sentMessage.body.message.id;
+
+    const recipientThread = await request(
+      server,
+      "GET",
+      `/api/messages/${user1Id}`,
+      { token: token2 }
+    );
+    assert.ok(recipientThread.body.messages.some((message) => message.id === messageId));
+    const recipientConversations = await request(
+      server,
+      "GET",
+      "/api/messages/conversations",
+      { token: token2 }
+    );
+    assert.ok(
+      recipientConversations.body.conversations.some(
+        (conversation) =>
+          conversation.user.id === user1Id &&
+          conversation.lastMessage.id === messageId
+      )
+    );
+
+    const forbiddenDelete = await request(
+      server,
+      "DELETE",
+      `/api/messages/${user1Id}/${messageId}`,
+      { token: token2, body: { deleteFor: "everyone" } }
+    );
+    assert.equal(forbiddenDelete.status, 403);
+
+    const deleteForMe = await request(
+      server,
+      "DELETE",
+      `/api/messages/${user2Id}/${messageId}`,
+      { token: activeToken1, body: { deleteFor: "me" } }
+    );
+    assert.equal(deleteForMe.status, 200);
+
+    const senderThreadAfterLocalDelete = await request(
+      server,
+      "GET",
+      `/api/messages/${user2Id}`,
+      { token: activeToken1 }
+    );
+    assert.ok(
+      !senderThreadAfterLocalDelete.body.messages.some(
+        (message) => message.id === messageId
+      )
+    );
+    const recipientThreadAfterLocalDelete = await request(
+      server,
+      "GET",
+      `/api/messages/${user1Id}`,
+      { token: token2 }
+    );
+    assert.ok(
+      recipientThreadAfterLocalDelete.body.messages.some(
+        (message) => message.id === messageId
+      )
+    );
+
+    const messageForEveryone = await request(
+      server,
+      "POST",
+      `/api/messages/${user2Id}`,
+      { token: activeToken1, body: { content: `Delete for everyone ${runId}` } }
+    );
+    const globalMessageId = messageForEveryone.body.message.id;
+    const deleteForEveryone = await request(
+      server,
+      "DELETE",
+      `/api/messages/${user2Id}/${globalMessageId}`,
+      { token: activeToken1, body: { deleteFor: "everyone" } }
+    );
+    assert.equal(deleteForEveryone.status, 200);
+
+    const recipientThreadAfterGlobalDelete = await request(
+      server,
+      "GET",
+      `/api/messages/${user1Id}`,
+      { token: token2 }
+    );
+    assert.ok(
+      !recipientThreadAfterGlobalDelete.body.messages.some(
+        (message) => message.id === globalMessageId
+      )
+    );
+
+    await prisma.directMessage.createMany({
+      data: Array.from({ length: 101 }, (_, index) => ({
+        senderId: user1Id,
+        recipientId: user2Id,
+        content: `History ${index} ${runId}`,
+        createdAt: new Date(Date.now() + index * 1000),
+      })),
+    });
+    const recentThread = await request(
+      server,
+      "GET",
+      `/api/messages/${user1Id}`,
+      { token: token2 }
+    );
+    assert.equal(recentThread.body.messages.length, 100);
+    assert.equal(recentThread.body.messages[99].content, `History 100 ${runId}`);
+    assert.ok(
+      recentThread.body.messages.every(
+        (message) => !message.content.startsWith(`History 0 ${runId}`)
+      )
+    );
+
     const selfFollow = await request(
       server,
       "POST",

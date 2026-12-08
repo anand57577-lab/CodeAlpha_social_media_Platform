@@ -122,3 +122,13 @@
 
 .chat-panel{min-height:0}
 .chat-messages{min-height:0;overflow-y:auto}
+.message-entry{display:flex;align-items:flex-end;gap:4px;width:100%}
+.message-entry.mine{justify-content:flex-end;flex-direction:row-reverse}
+.message-entry .bubble{max-width:75%;overflow-wrap:anywhere}
+.message-options{position:relative;flex:0 0 auto}
+.message-options summary{list-style:none;cursor:pointer;color:var(--muted);padding:3px 5px}
+.message-options summary::-webkit-details-marker{display:none}
+.message-options-menu{position:absolute;right:0;bottom:calc(100% + 4px);z-index:5;display:grid;min-width:150px;padding:5px;border:1px solid var(--border);border-radius:10px;background:#17172a;box-shadow:0 8px 24px #0008}
+.message-options-menu button{border:0;border-radius:6px;padding:8px 10px;background:none;color:var(--text);text-align:left;font-size:11px}
+.message-options-menu button:hover{background:#8b5cf61c}
+@media(max-width:700px){.message-entry .bubble{max-width:90%}.message-options summary{display:none}}

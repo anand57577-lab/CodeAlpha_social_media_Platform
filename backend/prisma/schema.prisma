@@ -306,12 +306,15 @@ model Notification {
 }
 
 model DirectMessage {
-  id          String   @id @default(uuid())
-  senderId    String   @map("sender_id")
-  recipientId String   @map("recipient_id")
-  content     String   @db.VarChar(2000)
-  isRead      Boolean  @default(false) @map("is_read")
-  createdAt   DateTime @default(now()) @map("created_at")
+  id                  String   @id @default(uuid())
+  senderId            String   @map("sender_id")
+  recipientId         String   @map("recipient_id")
+  content             String   @db.VarChar(2000)
+  isRead              Boolean  @default(false) @map("is_read")
+  deletedForSender    Boolean  @default(false) @map("deleted_for_sender")
+  deletedForRecipient Boolean  @default(false) @map("deleted_for_recipient")
+  deletedForEveryone  Boolean  @default(false) @map("deleted_for_everyone")
+  createdAt           DateTime @default(now()) @map("created_at")
 
   sender    User @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
   recipient User @relation("MessageRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
