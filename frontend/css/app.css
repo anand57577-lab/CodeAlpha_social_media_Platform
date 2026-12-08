@@ -119,3 +119,6 @@
 @media(max-width:700px){
   .search-wrap{width:auto;flex:1}
 }
+
+.chat-panel{min-height:0}
+.chat-messages{min-height:0;overflow-y:auto}
