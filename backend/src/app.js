@@ -32,6 +32,7 @@ app.use(
 );
 
 const allowedOrigins = getCorsOrigins();
+console.log("Allowed CORS origins:", allowedOrigins);
 
 app.use(
   cors({
