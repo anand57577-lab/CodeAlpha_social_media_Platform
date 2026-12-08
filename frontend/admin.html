@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050513">
+  <title>Admin Dashboard · Aura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="admin.html"><span class="brand-mark">a</span>Aura Admin</a>
+      <nav class="side-nav" id="adminNav">
+        <button type="button" class="nav-item active" data-admin-tab="users"><span class="nav-symbol">◉</span><span>Users</span></button>
+        <button type="button" class="nav-item" data-admin-tab="posts"><span class="nav-symbol">▦</span><span>Posts</span></button>
+        <button type="button" class="nav-item" data-admin-tab="comments"><span class="nav-symbol">◯</span><span>Comments</span></button>
+        <button type="button" class="nav-item" data-admin-tab="follows"><span class="nav-symbol">⇄</span><span>Follows</span></button>
+        <button type="button" class="nav-item" data-admin-tab="stories"><span class="nav-symbol">✦</span><span>Stories &amp; Highlights</span></button>
+        <button type="button" class="nav-item" data-admin-tab="notifications"><span class="nav-symbol">♡</span><span>Notifications</span></button>
+        <a class="nav-item" href="home.html"><span class="nav-symbol">⌂</span><span>Open App</span></a>
+      </nav>
+      <div class="side-bottom">
+        <div class="profile-mini" id="adminProfileMini">
+          <img src="" alt="">
+          <div class="user-meta"><strong>Admin</strong><small>@admin</small></div>
+        </div>
+        <button type="button" class="logout-btn" id="adminLogoutBtn"><span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="topbar">
+        <h1 class="page-title">Platform Administration</h1>
+        <div></div>
+        <div class="top-actions">
+          <button type="button" class="soft-btn" id="refreshAdminBtn">↻ Refresh</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="admin-stats-grid" id="adminStatsGrid">
+          <div class="stat-card"><small>Loading...</small><strong>—</strong></div>
+        </section>
+
+        <div class="admin-tabs" id="adminMobileTabs">
+          <button type="button" class="filter-pill active" data-admin-tab="users">Users</button>
+          <button type="button" class="filter-pill" data-admin-tab="posts">Posts</button>
+          <button type="button" class="filter-pill" data-admin-tab="comments">Comments</button>
+          <button type="button" class="filter-pill" data-admin-tab="follows">Follows</button>
+          <button type="button" class="filter-pill" data-admin-tab="stories">Stories &amp; Highlights</button>
+          <button type="button" class="filter-pill" data-admin-tab="notifications">Notifications</button>
+        </div>
+
+        <div class="admin-toolbar" id="adminToolbar"></div>
+        <div id="adminContent"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Detail Inspection Modal -->
+  <div class="modal-backdrop" id="adminDetailModal" aria-hidden="true">
+    <section class="modal" style="width:min(760px,100%)" role="dialog" aria-modal="true">
+      <header class="modal-head">
+        <h2 id="adminDetailTitle">Details</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button>
+      </header>
+      <div class="modal-body" id="adminDetailBody"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

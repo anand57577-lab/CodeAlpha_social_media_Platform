@@ -1,0 +1,14 @@
+{
+  "name": "aura-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5500",
+    "build": "vite build",
+    "preview": "vite preview --port 5500"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

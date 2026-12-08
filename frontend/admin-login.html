@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050513">
+  <title>Admin Sign In | Aura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+  <script type="module" src="js/auth.js"></script>
+</head>
+<body class="auth-page">
+  <div class="auth-background" aria-hidden="true">
+    <span class="auth-glow auth-glow-one"></span>
+    <span class="auth-glow auth-glow-two"></span>
+  </div>
+
+  <header class="auth-header">
+    <a href="index.html" class="brand" aria-label="Aura home">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.5"/>
+          <ellipse cx="20" cy="20" rx="8" ry="17" stroke="currentColor" stroke-width="1.5" transform="rotate(45 20 20)"/>
+          <ellipse cx="20" cy="20" rx="8" ry="17" stroke="currentColor" stroke-width="1.5" transform="rotate(-45 20 20)"/>
+        </svg>
+      </span>
+      <span>aura</span>
+    </a>
+    <a href="login.html" class="header-link">User sign in <span>→</span></a>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="adminLoginTitle">
+      <div class="auth-card-heading">
+        <p class="auth-eyebrow">RESTRICTED ACCESS</p>
+        <h1 id="adminLoginTitle">Aura <span class="gradient-text">Admin</span></h1>
+        <p class="auth-subtitle">Sign in with an authorized administrator account.</p>
+      </div>
+
+      <form id="adminLoginForm" class="auth-form" style="margin-top:24px" novalidate>
+        <div class="form-field">
+          <label for="adminEmail">Administrator email</label>
+          <input type="email" id="adminEmail" name="email" placeholder="admin@aura.local" autocomplete="email" required>
+        </div>
+
+        <div class="form-field">
+          <label for="adminPassword">Password</label>
+          <div class="password-input">
+            <input type="password" id="adminPassword" name="password" placeholder="Enter administrator password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" data-password-toggle="adminPassword" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="auth-submit">
+          <span>Sign in to Admin Dashboard</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <p class="form-message" id="adminLoginMessage" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

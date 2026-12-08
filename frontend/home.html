@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050513">
+  <title>Home · Aura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="home.html"><span class="brand-mark">a</span>Aura</a>
+      <nav class="side-nav">
+        <a class="nav-item active" href="home.html"><span class="nav-symbol">⌂</span><span>Home</span></a>
+        <a class="nav-item" href="explore.html"><span class="nav-symbol">⌕</span><span>Explore</span></a>
+        <a class="nav-item" href="messages.html"><span class="nav-symbol">✉</span><span>Messages</span></a>
+        <a class="nav-item" href="notifications.html"><span class="nav-symbol">♡</span><span>Notifications</span></a>
+        <a class="nav-item" href="profile.html"><span class="nav-symbol">◉</span><span>Profile</span></a>
+        <button type="button" class="nav-item" data-open-create><span class="nav-symbol">＋</span><span>Create</span></button>
+      </nav>
+      <div class="side-bottom">
+        <div class="profile-mini">
+          <img src="" alt="">
+          <div class="user-meta"><strong>Loading...</strong><small>@aura</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="topbar">
+        <h1 class="page-title">Home</h1>
+        <label class="searchbox">⌕ <input placeholder="Search Aura..." aria-label="Search Aura"></label>
+        <div class="top-actions">
+          <button type="button" class="icon-btn desktop-only" aria-label="Create post" data-open-create>＋</button>
+          <a class="icon-btn" href="notifications.html" aria-label="Notifications">♡</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="feed-layout">
+          <section>
+            <div class="stories">
+              <button type="button" class="story" data-open-story>
+                <span class="story-ring"><span class="story-plus">+</span></span>Your story
+              </button>
+            </div>
+            <div id="feedPosts">
+              <div class="empty-state"><p>Loading your Aura feed...</p></div>
+            </div>
+            <div style="text-align:center;margin-top:16px">
+              <button type="button" class="soft-btn hidden" id="loadMoreFeedBtn">Load more posts</button>
+            </div>
+          </section>
+
+          <aside class="right-rail">
+            <div class="rail-profile">
+              <img class="avatar" src="" alt="">
+              <div class="user-meta"><strong>Aura</strong><small>Your Aura space</small></div>
+              <a href="profile.html" style="color:var(--lavender);font-size:11px;font-weight:800">Profile</a>
+            </div>
+            <section class="panel" id="suggestionsPanel">
+              <div class="panel-heading"><strong>People to discover</strong><a href="explore.html">See all</a></div>
+              <p class="tiny-note">Finding creators for you...</p>
+            </section>
+            <p class="tiny-note">
+              <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a><br>
+              © 2026 Aura. Made for meaningful moments.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <nav class="mobile-bottom">
+      <a href="home.html">⌂<span>Home</span></a>
+      <a href="explore.html">⌕<span>Explore</span></a>
+      <a href="#" data-open-create>＋<span>Create</span></a>
+      <a href="messages.html">✉<span>Messages</span></a>
+      <a href="profile.html">◉<span>Profile</span></a>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="createModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+      <header class="modal-head">
+        <h2 id="createTitle">Create a post</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button>
+      </header>
+      <form class="modal-body" id="createForm">
+        <textarea id="postCaption" placeholder="Write a caption..." maxlength="2200"></textarea>
+        <input type="text" id="postLocation" placeholder="Location (optional)" maxlength="120">
+        <div class="upload-zone">
+          <strong>Choose photos or videos</strong>
+          <p class="tiny-note">Select one or multiple files (max 25 MB each)</p>
+          <input type="file" id="postFile" accept="image/*,video/*" multiple>
+          <img class="upload-preview" id="postPreview" alt="" hidden>
+        </div>
+        <button class="primary-btn" type="submit">Share post ↗</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="storyModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true">
+      <header class="modal-head">
+        <h2>Add to your story</h2>
+        <button type="button" class="icon-btn" data-close-modal>×</button>
+      </header>
+      <form class="modal-body" id="storyForm">
+        <input type="text" id="storyCaption" placeholder="Story caption (optional)" maxlength="300">
+        <div class="upload-zone">
+          <p>Choose a story photo or video (expires in 24h)</p>
+          <input type="file" id="storyFile" accept="image/*,video/*">
+          <img class="upload-preview" id="storyPreview" alt="" hidden>
+        </div>
+        <button class="primary-btn" type="submit">Add story</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

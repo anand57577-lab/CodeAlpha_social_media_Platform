@@ -1,0 +1,19 @@
+"use strict";
+
+const express = require("express");
+const {
+  listConversations,
+  getThread,
+  sendMessage,
+} = require("../controllers/message.controller");
+const { authenticateToken } = require("../middleware/auth.middleware");
+
+const router = express.Router();
+
+router.use(authenticateToken);
+
+router.get("/conversations", listConversations);
+router.get("/:userId", getThread);
+router.post("/:userId", sendMessage);
+
+module.exports = router;

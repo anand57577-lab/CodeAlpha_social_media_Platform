@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050513">
+  <title>Messages · Aura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="home.html"><span class="brand-mark">a</span>Aura</a>
+      <nav class="side-nav">
+        <a class="nav-item" href="home.html"><span class="nav-symbol">⌂</span><span>Home</span></a>
+        <a class="nav-item" href="explore.html"><span class="nav-symbol">⌕</span><span>Explore</span></a>
+        <a class="nav-item active" href="messages.html"><span class="nav-symbol">✉</span><span>Messages</span></a>
+        <a class="nav-item" href="notifications.html"><span class="nav-symbol">♡</span><span>Notifications</span></a>
+        <a class="nav-item" href="profile.html"><span class="nav-symbol">◉</span><span>Profile</span></a>
+        <button type="button" class="nav-item" data-open-create><span class="nav-symbol">＋</span><span>Create</span></button>
+      </nav>
+      <div class="side-bottom">
+        <div class="profile-mini">
+          <img src="" alt="">
+          <div class="user-meta"><strong>Loading...</strong><small>@aura</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="topbar">
+        <h1 class="page-title">Messages</h1>
+        <div></div>
+        <div class="top-actions">
+          <button type="button" class="icon-btn desktop-only" aria-label="Create post" data-open-create>＋</button>
+          <a class="icon-btn" href="notifications.html" aria-label="Notifications">♡</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="messages-layout">
+          <aside class="message-list">
+            <div class="message-list-head">
+              <h2>Messages</h2>
+              <p class="tiny-note">Your conversations</p>
+            </div>
+            <div id="conversationList"></div>
+          </aside>
+          <section class="chat-panel">
+            <header class="chat-head">
+              <img class="avatar avatar-sm" id="chatAvatar" src="" alt="">
+              <div class="user-meta">
+                <strong id="chatName">Select a conversation</strong>
+                <small class="muted">Direct messages</small>
+              </div>
+            </header>
+            <div class="chat-messages" id="chatMessages"></div>
+            <form class="chat-compose" id="chatForm">
+              <input id="chatInput" placeholder="Write a message..." autocomplete="off" maxlength="2000">
+              <button class="primary-btn" type="submit">Send ↗</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <nav class="mobile-bottom">
+      <a href="home.html">⌂<span>Home</span></a>
+      <a href="explore.html">⌕<span>Explore</span></a>
+      <a href="#" data-open-create>＋<span>Create</span></a>
+      <a href="messages.html">✉<span>Messages</span></a>
+      <a href="profile.html">◉<span>Profile</span></a>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="createModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+      <header class="modal-head"><h2 id="createTitle">Create a post</h2><button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button></header>
+      <form class="modal-body" id="createForm">
+        <textarea id="postCaption" placeholder="Write a caption..."></textarea>
+        <input type="text" id="postLocation" placeholder="Location (optional)">
+        <div class="upload-zone"><strong>Choose photos or videos</strong><input type="file" id="postFile" accept="image/*,video/*" multiple><img class="upload-preview" id="postPreview" alt="" hidden></div>
+        <button class="primary-btn" type="submit">Share post ↗</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

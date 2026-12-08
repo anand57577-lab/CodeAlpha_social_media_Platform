@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050513">
+  <title>Profile · Aura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="home.html"><span class="brand-mark">a</span>Aura</a>
+      <nav class="side-nav">
+        <a class="nav-item" href="home.html"><span class="nav-symbol">⌂</span><span>Home</span></a>
+        <a class="nav-item" href="explore.html"><span class="nav-symbol">⌕</span><span>Explore</span></a>
+        <a class="nav-item" href="messages.html"><span class="nav-symbol">✉</span><span>Messages</span></a>
+        <a class="nav-item" href="notifications.html"><span class="nav-symbol">♡</span><span>Notifications</span></a>
+        <a class="nav-item active" href="profile.html"><span class="nav-symbol">◉</span><span>Profile</span></a>
+        <button type="button" class="nav-item" data-open-create><span class="nav-symbol">＋</span><span>Create</span></button>
+      </nav>
+      <div class="side-bottom">
+        <div class="profile-mini">
+          <img src="" alt="">
+          <div class="user-meta"><strong>Loading...</strong><small>@aura</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="topbar">
+        <h1 class="page-title">Profile</h1>
+        <label class="searchbox">⌕ <input placeholder="Search Aura..." aria-label="Search Aura"></label>
+        <div class="top-actions">
+          <button type="button" class="icon-btn desktop-only" aria-label="Create post" data-open-create>＋</button>
+          <a class="icon-btn" href="notifications.html" aria-label="Notifications">♡</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="profile-cover" id="profileCover"></section>
+
+        <section class="profile-info">
+          <img class="avatar" id="profileAvatar" src="" alt="Profile photo">
+          <div class="profile-details">
+            <h1 id="profileFullName">Loading...</h1>
+            <p id="profileMeta">@aura</p>
+            <p id="profileBio"></p>
+            <a id="profileWebsite" class="profile-website hidden" href="#" target="_blank" rel="noopener noreferrer"></a>
+            <div class="profile-stats">
+              <span><strong id="profilePostCount">0</strong> posts</span>
+              <button type="button" id="openFollowersBtn"><strong id="profileFollowerCount">0</strong> followers</button>
+              <button type="button" id="openFollowingBtn"><strong id="profileFollowingCount">0</strong> following</button>
+            </div>
+          </div>
+          <div class="profile-controls" id="profileControls"></div>
+        </section>
+
+        <section class="story-highlights" id="profileHighlights"></section>
+
+        <nav class="profile-tabs">
+          <button type="button" class="active" data-profile-tab="posts">▦ POSTS</button>
+          <button type="button" data-profile-tab="saved">♧ SAVED</button>
+        </nav>
+
+        <div class="page-grid" id="profileGrid"></div>
+      </div>
+    </main>
+
+    <nav class="mobile-bottom">
+      <a href="home.html">⌂<span>Home</span></a>
+      <a href="explore.html">⌕<span>Explore</span></a>
+      <a href="#" data-open-create>＋<span>Create</span></a>
+      <a href="messages.html">✉<span>Messages</span></a>
+      <a href="profile.html">◉<span>Profile</span></a>
+    </nav>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-backdrop" id="editProfileModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+      <header class="modal-head">
+        <h2 id="editProfileTitle">Edit profile</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button>
+      </header>
+      <div class="modal-body">
+        <div class="modal-actions-row">
+          <label class="soft-btn" style="cursor:pointer">
+            Upload avatar
+            <input type="file" id="uploadAvatarInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+          </label>
+          <button type="button" class="danger-btn" id="removeAvatarBtn">Remove avatar</button>
+          <label class="soft-btn" style="cursor:pointer">
+            Upload cover
+            <input type="file" id="uploadCoverInput" accept="image/jpeg,image/png,image/webp" hidden>
+          </label>
+          <button type="button" class="danger-btn" id="removeCoverBtn">Remove cover</button>
+        </div>
+
+        <form id="editProfileForm" style="display:grid;gap:12px">
+          <label class="field-label">Full name
+            <input type="text" id="editFullName" required maxlength="100">
+          </label>
+          <label class="field-label">Username
+            <input type="text" id="editUsername" required maxlength="30">
+          </label>
+          <label class="field-label">Headline
+            <input type="text" id="editHeadline" maxlength="120" placeholder="Creator, photographer, designer...">
+          </label>
+          <label class="field-label">Bio
+            <textarea id="editBio" maxlength="250" placeholder="Tell people about yourself..."></textarea>
+          </label>
+          <label class="field-label">Website
+            <input type="url" id="editWebsite" placeholder="https://yourwebsite.com">
+          </label>
+          <label class="field-label">Location
+            <input type="text" id="editLocation" maxlength="100" placeholder="City, Country">
+          </label>
+          <button class="primary-btn" type="submit">Save profile</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Create Highlight Modal -->
+  <div class="modal-backdrop" id="highlightModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="highlightTitleLabel">
+      <header class="modal-head">
+        <h2 id="highlightTitleLabel">Create story highlight</h2>
+        <button type="button" class="icon-btn" data-close-modal>×</button>
+      </header>
+      <form class="modal-body" id="highlightForm">
+        <label class="field-label">Highlight title
+          <input type="text" id="highlightTitle" placeholder="Moments, Places, Studio..." maxlength="60" required>
+        </label>
+        <div>
+          <p class="tiny-note" style="margin-bottom:8px">Select stories to include:</p>
+          <div id="highlightStoriesCheckboxes" style="max-height:200px;overflow:auto"></div>
+        </div>
+        <button class="primary-btn" type="submit">Create highlight</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Followers / Following Modal -->
+  <div class="modal-backdrop" id="followListModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="followListTitle">
+      <header class="modal-head">
+        <h2 id="followListTitle">Followers</h2>
+        <button type="button" class="icon-btn" data-close-modal>×</button>
+      </header>
+      <div class="modal-body" id="followListBody" style="max-height:60vh;overflow:auto"></div>
+    </section>
+  </div>
+
+  <!-- Create Post & Story Modals -->
+  <div class="modal-backdrop" id="createModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+      <header class="modal-head"><h2 id="createTitle">Create a post</h2><button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button></header>
+      <form class="modal-body" id="createForm">
+        <textarea id="postCaption" placeholder="Write a caption..."></textarea>
+        <input type="text" id="postLocation" placeholder="Location (optional)">
+        <div class="upload-zone"><strong>Choose photos or videos</strong><input type="file" id="postFile" accept="image/*,video/*" multiple><img class="upload-preview" id="postPreview" alt="" hidden></div>
+        <button class="primary-btn" type="submit">Share post ↗</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="storyModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true">
+      <header class="modal-head"><h2>Add to your story</h2><button type="button" class="icon-btn" data-close-modal>×</button></header>
+      <form class="modal-body" id="storyForm">
+        <input type="text" id="storyCaption" placeholder="Story caption (optional)">
+        <div class="upload-zone"><p>Choose a story photo or video</p><input type="file" id="storyFile" accept="image/*,video/*"><img class="upload-preview" id="storyPreview" alt="" hidden></div>
+        <button class="primary-btn" type="submit">Add story</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

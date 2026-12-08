@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050513">
+
+  <meta
+    name="description"
+    content="Aura is your space to express yourself, discover new perspectives, and connect with people who inspire you."
+  >
+
+  <title>Aura — Your World. Your People.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/landing.css">
+  <script type="module" src="js/landing.js"></script>
+</head>
+
+<body>
+
+  <!-- Background effects -->
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+
+    <a href="#home" class="brand" aria-label="Aura home">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="17"
+            stroke="currentColor" stroke-width="1.5"/>
+          <ellipse cx="20" cy="20" rx="8" ry="17"
+            stroke="currentColor" stroke-width="1.5"
+            transform="rotate(45 20 20)"/>
+          <ellipse cx="20" cy="20" rx="8" ry="17"
+            stroke="currentColor" stroke-width="1.5"
+            transform="rotate(-45 20 20)"/>
+        </svg>
+      </span>
+      <span>aura</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="navLinks"
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#features">Discover</a>
+      <a href="#about">About Aura</a>
+      <a href="#community">Community</a>
+
+      <div class="mobile-nav-actions">
+        <a href="login.html" class="button button-ghost">Log in</a>
+        <a href="register.html" class="button button-primary">
+          Join Aura <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="login.html" class="button button-ghost">Log in</a>
+      <a href="register.html" class="button button-primary">
+        Get started <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- Hero section -->
+    <section class="hero section-container" id="home">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          A new kind of social space
+        </div>
+
+        <h1>
+          Your world.<br>
+          Your people.<br>
+          <span class="gradient-text">Your Aura.</span>
+        </h1>
+
+        <p class="hero-description">
+          A space to express yourself, discover new perspectives,
+          and connect with people who inspire you.
+        </p>
+
+        <div class="hero-actions">
+          <a href="register.html" class="button button-primary button-large">
+            Find your people
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a href="#features" class="button button-secondary button-large">
+            <span class="play-icon" aria-hidden="true">▶</span>
+            Explore Aura
+          </a>
+        </div>
+
+        <div class="hero-proof">
+          <div class="avatar-stack" aria-hidden="true">
+            <div class="mini-avatar avatar-one">A</div>
+            <div class="mini-avatar avatar-two">M</div>
+            <div class="mini-avatar avatar-three">J</div>
+            <div class="mini-avatar avatar-four">S</div>
+          </div>
+
+          <div class="proof-copy">
+            <span class="proof-stars">★★★★★</span>
+            <span>Made for meaningful connections</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 3D Aura logo -->
+      <div class="hero-visual" aria-label="Aura animated logo">
+
+        <div class="aura-orb-stage">
+
+          <div class="aura-orb-glow"></div>
+
+          <div class="aura-orbit aura-orbit-one"></div>
+          <div class="aura-orbit aura-orbit-two"></div>
+          <div class="aura-orbit aura-orbit-three"></div>
+
+          <div class="aura-orb-image">
+            <img
+              src="assets/aura-orb.webp"
+              alt="Aura's glowing blue and violet glass orb"
+              class="aura-logo"
+              draggable="false"
+            >
+          </div>
+
+          <span class="aura-particle particle-one"></span>
+          <span class="aura-particle particle-two"></span>
+          <span class="aura-particle particle-three"></span>
+          <span class="aura-particle particle-four"></span>
+
+        </div>
+
+        <!-- Floating social cards -->
+        <div class="floating-card card-top">
+          <div class="card-user">
+            <div class="card-avatar card-avatar-pink">M</div>
+
+            <div>
+              <strong>maya.rose</strong>
+              <span>Just now</span>
+            </div>
+          </div>
+
+          <p>Somewhere between the stars and the sea ✨</p>
+
+          <div class="card-reactions">
+            <span>♡ 248</span>
+            <span>◌ 32</span>
+          </div>
+        </div>
+
+        <div class="floating-card card-bottom">
+          <div class="card-user">
+            <div class="card-avatar card-avatar-blue">J</div>
+
+            <div>
+              <strong>james.creates</strong>
+              <span>2 min ago</span>
+            </div>
+          </div>
+
+          <p>Creating something beautiful today.</p>
+
+          <div class="card-reactions">
+            <span>♡ 126</span>
+            <span>◌ 18</span>
+          </div>
+        </div>
+
+        <div class="floating-card card-side">
+          <div class="side-icon">✦</div>
+
+          <div>
+            <strong>Find your circle</strong>
+            <span>Connect with your people</span>
+          </div>
+        </div>
+
+        <div class="visual-caption">
+          <span class="caption-dot"></span>
+          A little more you, every day.
+        </div>
+
+      </div>
+
+      <a href="#features" class="scroll-indicator">
+        <span>Scroll to discover</span>
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+
+    </section>
+
+    <!-- Features -->
+    <section class="features section-container" id="features">
+
+      <div class="section-heading">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          More than a feed
+        </div>
+
+        <h2>
+          A space that feels<br>
+          <span class="gradient-text">like you.</span>
+        </h2>
+
+        <p>
+          Everything you love about connecting, with a little more
+          intention and a lot more personality.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card feature-card-large">
+
+          <div class="feature-icon icon-purple">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <h3>Express yourself</h3>
+
+          <p>
+            Share your moments, your ideas, and the little things
+            that make you who you are.
+          </p>
+
+          <div class="feature-decoration decoration-post">
+            <div class="decoration-user">
+              <div class="decoration-avatar">Y</div>
+
+              <div>
+                <strong>your.name</strong>
+                <span>Sharing a moment</span>
+              </div>
+            </div>
+
+            <div class="decoration-image"></div>
+
+            <div class="decoration-lines">
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div class="feature-icon icon-cyan">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"
+                stroke="currentColor" stroke-width="1.6"/>
+              <path d="M15.5 15.5L21 21"
+                stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <h3>Discover your world</h3>
+
+          <p>
+            Find creators, conversations, and ideas that
+            spark something new.
+          </p>
+
+          <div class="discovery-decoration" aria-hidden="true">
+            <span class="discovery-orb orb-one"></span>
+            <span class="discovery-orb orb-two"></span>
+            <span class="discovery-orb orb-three"></span>
+            <span class="discovery-orb orb-four"></span>
+            <span class="discovery-orb orb-five"></span>
+          </div>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div class="feature-icon icon-pink">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20.8 4.6C18.7 2.5 15.3 2.5 13.2 4.6L12 5.8L10.8 4.6C8.7 2.5 5.3 2.5 3.2 4.6C1.1 6.7 1.1 10.1 3.2 12.2L12 21L20.8 12.2C22.9 10.1 22.9 6.7 20.8 4.6Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <h3>Find your people</h3>
+
+          <p>
+            Follow the people who inspire you and build
+            a circle that feels like home.
+          </p>
+
+          <div class="people-decoration" aria-hidden="true">
+            <div class="people-avatar people-one">A</div>
+            <div class="people-avatar people-two">J</div>
+            <div class="people-avatar people-three">M</div>
+            <div class="people-avatar people-four">S</div>
+            <div class="people-avatar people-five">+</div>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Community CTA -->
+    <section class="community section-container" id="community">
+
+      <div class="community-card">
+
+        <div class="community-glow"></div>
+
+        <div class="community-content">
+
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            Your next chapter starts here
+          </div>
+
+          <h2>
+            Make room for<br>
+            <span class="gradient-text">your kind of people.</span>
+          </h2>
+
+          <p>
+            Your voice, your moments, your community.
+            Come find your place in Aura.
+          </p>
+
+          <a href="register.html" class="button button-primary button-large">
+            Join Aura today
+            <span aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+
+        <div class="community-art" aria-hidden="true">
+          <div class="community-orbit"></div>
+          <div class="community-orbit community-orbit-two"></div>
+          <div class="community-sphere"></div>
+
+          <div class="community-star star-one">✦</div>
+          <div class="community-star star-two">✧</div>
+          <div class="community-star star-three">✦</div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer section-container" id="about">
+
+    <a href="#home" class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="17"
+            stroke="currentColor" stroke-width="1.5"/>
+          <ellipse cx="20" cy="20" rx="8" ry="17"
+            stroke="currentColor" stroke-width="1.5"
+            transform="rotate(45 20 20)"/>
+          <ellipse cx="20" cy="20" rx="8" ry="17"
+            stroke="currentColor" stroke-width="1.5"
+            transform="rotate(-45 20 20)"/>
+        </svg>
+      </span>
+
+      <span>aura</span>
+    </a>
+
+    <p>Made for the moments that make us, us.</p>
+
+    <span class="footer-copyright">
+      © <span id="year"></span> Aura
+    </span>
+
+  </footer>
+
+</body>
+</html>
